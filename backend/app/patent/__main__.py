@@ -1,7 +1,7 @@
 """Command line for the claim chart helper.
 
     python -m app.patent elements --claims claims.txt [--claim 1]
-    python -m app.patent chart --claims claims.txt [--claim 1] --prior US8838291B2 EP2547192B1 --cache cache/ [--before 2012-01-01] --out chart.md [--json chart.json]
+    python -m app.patent chart --claims claims.txt [--claim 1] --prior US8838291B2 EP2547192B1 --cache cache/ [--before 2012-01-01] --out chart.md [--json chart.json] [--docx chart.docx] [--xlsx chart.xlsx]
 
 `--prior` takes publication numbers (read from Google Patents, one page at a time, then kept in `--cache`) or paths to saved pages. The chart is a draft for a person to check; the
 exit code is 0 when it was written and 2 for input it cannot use.
@@ -16,6 +16,7 @@ from pathlib import Path
 from .chart import build_chart, render_markdown
 from .claims import split_claims, split_elements
 from .corpus import PatentPageError, normalise_number, parse_google_patents
+from .export import write_docx, write_xlsx
 from .fetch import fetch_pages
 
 
@@ -41,6 +42,8 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--before", default="", help="cutoff date YYYY-MM-DD; documents with a later priority date are left out")
     c.add_argument("--out", required=True)
     c.add_argument("--json", dest="json_out")
+    c.add_argument("--docx", dest="docx_out", help="also write the chart as a Word file (needs python-docx)")
+    c.add_argument("--xlsx", dest="xlsx_out", help="also write the chart as an Excel file (needs openpyxl)")
     a = ap.parse_args(argv)
     try:
         text = _claim_text(a.claims, a.claim)
@@ -63,6 +66,14 @@ def main(argv: list[str] | None = None) -> int:
         rows = [{"index": r.element.index, "kind": r.element.kind, "element": r.element.text, "status": r.best.status, "score": r.best.score, "document": r.best.doc,
                  "ref": r.best.ref, "quote": r.best.quote, "missing": list(r.best.missing), "note": r.best.note} for r in chart.rows]
         Path(a.json_out).write_text(json.dumps({"sha256": chart.sha256, "cutoff": chart.cutoff, "documents": chart.docs_used, "rows": rows}, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    try:
+        if a.docx_out:
+            write_docx(chart, a.docx_out)
+        if a.xlsx_out:
+            write_xlsx(chart, a.xlsx_out)
+    except ImportError as exc:
+        print(f"error: {exc.name} is not installed, so the Word or Excel file was not written (pip install python-docx openpyxl)", file=sys.stderr)
+        return 2
     print(md)
     return 0
 

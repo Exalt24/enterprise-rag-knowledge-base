@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 BACKEND = Path(__file__).resolve().parents[1]
-CL, CP, CH, FE = "app/patent/claims.py", "app/patent/corpus.py", "app/patent/chart.py", "app/patent/fetch.py"
+CL, CP, CH, FE, EX = "app/patent/claims.py", "app/patent/corpus.py", "app/patent/chart.py", "app/patent/fetch.py", "app/patent/export.py"
 
 MUTANTS = [
     (CL, "claim start needs the full stop", r'(\d{1,3})\s*\.\s+(?=\S)", re.MULTILINE)', r'(\d{1,3})\s*\.?\s+(?=\S)", re.MULTILINE)'),
@@ -44,6 +44,17 @@ MUTANTS = [
     (CH, "pipe not escaped", 'replace("|", "\\\\|")', 'replace("|", "|")'),
     (CH, "disclaimer dropped", 'lines = ["# Claim chart (draft)", "", DISCLAIMER, ""]', 'lines = ["# Claim chart (draft)", ""]'),
     (CH, "no quote for a found passage", "return Finding(status, round(score, 3), doc.number, p.ref, _window(p.text, hit), tuple(hit), tuple(missing), note)", "return Finding(status, round(score, 3), doc.number, p.ref, '', tuple(hit), tuple(missing), note)"),
+    (EX, "Word file without the disclaimer", "    doc.add_paragraph(DISCLAIMER)\n", "    pass\n"),
+    (EX, "Excel file without the disclaimer", "    top = [DISCLAIMER] + header_lines(chart)", "    top = header_lines(chart) + [DISCLAIMER]"),
+    (EX, "Word header row dropped", "    for cell, name in zip(table.rows[0].cells, HEADER):\n        cell.text = \"\"\n        cell.paragraphs[0].add_run(name).bold = True", "    for cell, name in zip(table.rows[0].cells, HEADER):\n        cell.text = \"\""),
+    (EX, "rows cut to the first", "    for row in table_rows(chart):\n        cells = table.add_row().cells", "    for row in table_rows(chart)[:1]:\n        cells = table.add_row().cells"),
+    (EX, "quote left out of the rows", "quote = f'\"{clean(f.quote)}\"' if f.quote else \"\"", "quote = \"\""),
+    (EX, "status column shows the score", "f\"{f.status}{note}\"", "f\"{f.score}{note}\""),
+    (EX, "formula not guarded", "    if value.startswith((\"=\", \"+\", \"-\", \"@\")):", "    if False:"),
+    (EX, "control characters kept", "_XML_BAD.sub(\"\", str(text))", "str(text)"),
+    (EX, "left out documents not listed", "    lines += [f\"Left out, priority date {d} is after the cutoff: {n}.\" for n, d in chart.docs_excluded]\n", ""),
+    (EX, "report hash dropped", "f\". Report hash {chart.sha256[:16]}.\"", "\".\""),
+    (EX, "header frozen nowhere", "    ws.freeze_panes = ws.cell(row=head + 1, column=1)\n", ""),
     (FE, "no cap on new pages", "if len(fresh) > MAX_PAGES_PER_RUN:", "if False:"),
     (FE, "no pause between pages", "        if not first:\n            sleep(pause)", "        if False:\n            sleep(pause)"),
     (FE, "cache ignored", "        if path.exists():\n            out[n] = path.read_text", "        if False:\n            out[n] = path.read_text"),

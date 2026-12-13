@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 from app.patent import (PatentDoc, PatentPageError, Passage, build_chart, dependencies, fetch_pages, normalise_number, page_url, parse_google_patents, render_markdown,
-                        split_claims, split_elements)
+                        split_claims, split_elements, write_docx, write_xlsx)
 from app.patent.__main__ import main
 from app.patent.chart import DISCLAIMER, match_element, stem, terms
 from app.patent.claims import Element
@@ -332,3 +332,100 @@ def test_the_command_line_prints_elements(tmp_path, capsys):
     claims.write_text(CLAIMS, encoding="utf-8")
     assert main(["elements", "--claims", str(claims)]) == 0
     assert "a controller coupled to the sensor" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- Word and Excel files
+def sample_chart(cutoff: str = "2012-01-01"):
+    real = parse_google_patents(FIXTURE.read_text(encoding="utf-8"), "US8838291B2")
+    late = doc("US9999999B2", ["a boundary wire and a control unit"], date="2020-01-01")
+    claim = "1. A robotic garden tool comprising: a control unit; a sensor unit detecting a boundary; a battery for at least 90 minutes."
+    return build_chart(claim, [real, late], cutoff)
+
+
+def docx_table(path):
+    from docx import Document
+    d = Document(str(path))
+    return d, [[c.text for c in row.cells] for row in d.tables[0].rows]
+
+
+def test_the_word_file_carries_the_disclaimer_the_header_and_every_row(tmp_path):
+    ch = sample_chart()
+    d, table = docx_table(write_docx(ch, tmp_path / "chart.docx"))
+    assert table[0] == ["#", "Claim element", "Status", "Document and passage", "Words from the passage", "Terms not found"]
+    assert len(table) == len(ch.rows) + 1
+    assert DISCLAIMER in [p.text for p in d.paragraphs][:3]
+    for row, src in zip(table[1:], ch.rows):
+        assert row[1] == src.element.text and row[2].startswith(src.best.status) and row[0] == str(src.element.index)
+
+
+def test_the_word_file_quotes_the_same_words_as_the_markdown_chart(tmp_path):
+    ch = sample_chart()
+    _d, table = docx_table(write_docx(ch, tmp_path / "chart.docx"))
+    found = [r for r in ch.rows if r.best.quote]
+    assert found
+    md = render_markdown(ch)
+    for r in found:
+        cell = table[1 + ch.rows.index(r)][4]
+        assert cell.startswith('"') and " ".join(r.best.quote.split()) in cell and " ".join(r.best.quote.split()) in " ".join(md.split())
+
+
+def test_the_word_file_lists_the_left_out_document_and_the_report_hash(tmp_path):
+    ch = sample_chart()
+    d, _t = docx_table(write_docx(ch, tmp_path / "chart.docx"))
+    text = "\n".join(p.text for p in d.paragraphs)
+    assert "Left out, priority date 2020-01-01 is after the cutoff: US9999999B2." in text
+    assert "Report hash " + ch.sha256[:16] in text
+
+
+def test_the_excel_file_carries_the_disclaimer_the_header_and_every_row(tmp_path):
+    from openpyxl import load_workbook
+    ch = sample_chart()
+    ws = load_workbook(write_xlsx(ch, tmp_path / "chart.xlsx"))["Chart"]
+    assert ws["A1"].value == DISCLAIMER
+    head = next(r for r in range(1, 12) if ws.cell(row=r, column=1).value == "#")
+    assert [ws.cell(row=head, column=c).value for c in range(1, 7)] == ["#", "Claim element", "Status", "Document and passage", "Words from the passage", "Terms not found"]
+    for i, src in enumerate(ch.rows, 1):
+        assert ws.cell(row=head + i, column=2).value == src.element.text
+        assert str(ws.cell(row=head + i, column=3).value).startswith(src.best.status)
+    assert ws.freeze_panes == f"A{head + 1}" and ws.auto_filter.ref.startswith(f"A{head}:F")
+    assert any("Report hash " + ch.sha256[:16] in str(c.value) for row in ws.iter_rows() for c in row if c.value)
+
+
+def test_a_quote_that_starts_with_an_equals_sign_is_text_in_excel_never_a_formula(tmp_path):
+    from openpyxl import load_workbook
+    ch = build_chart("1. A tool comprising: a unit detecting a boundary wire signal.", [doc("US1A", ["the unit detects a boundary wire signal"])], "")
+    elem = "=SUM(1,2) a unit detecting a boundary wire signal"
+    ch.rows[1].element = Element(ch.rows[1].element.index, "element", elem)
+    ws = load_workbook(write_xlsx(ch, tmp_path / "chart.xlsx"))["Chart"]
+    cells = [c for row in ws.iter_rows() for c in row if c.value == elem]
+    assert cells and all(c.data_type == "s" for c in cells)
+    assert not any(c.data_type == "f" for row in ws.iter_rows() for c in row)
+
+
+def test_a_control_character_from_a_page_cannot_break_the_word_file(tmp_path):
+    d = doc("US1A", ["the unit detects a boundary wire\x0b signal\x00 here"])
+    ch = build_chart("1. A tool comprising: a unit detecting a boundary wire signal.", [d], "")
+    _d, table = docx_table(write_docx(ch, tmp_path / "chart.docx"))
+    cells = " ".join(" ".join(r) for r in table)
+    assert "\x0b" not in cells and "\x00" not in cells and "boundary wire signal" in cells
+
+
+def test_the_command_line_writes_the_word_and_excel_files(tmp_path, capsys):
+    from openpyxl import load_workbook
+    claims = tmp_path / "claims.txt"
+    claims.write_text(CLAIMS, encoding="utf-8")
+    dx, xl = tmp_path / "c.docx", tmp_path / "c.xlsx"
+    assert main(["chart", "--claims", str(claims), "--prior", str(FIXTURE), "--out", str(tmp_path / "c.md"), "--docx", str(dx), "--xlsx", str(xl)]) == 0
+    assert docx_table(dx)[1][0][1] == "Claim element" and load_workbook(xl)["Chart"]["A1"].value == DISCLAIMER
+
+
+def test_the_command_line_names_a_missing_library_and_exits_2(tmp_path, capsys, monkeypatch):
+    claims = tmp_path / "claims.txt"
+    claims.write_text(CLAIMS, encoding="utf-8")
+
+    def gone(*a, **k):
+        raise ImportError("no docx", name="docx")
+
+    monkeypatch.setattr("app.patent.__main__.write_docx", gone)
+    assert main(["chart", "--claims", str(claims), "--prior", str(FIXTURE), "--out", str(tmp_path / "c.md"), "--docx", str(tmp_path / "c.docx")]) == 2
+    assert "docx is not installed" in capsys.readouterr().err

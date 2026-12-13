@@ -95,11 +95,11 @@ The mixed archive holds a corrupt PDF, a password protected PDF, a fake workbook
 
 ## Compare two PDFs against requirements
 
-`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist and reports each finding as met, discrepancy, missing or unclear, with page and quoted words. Blocking findings need a named reviewer before `review` approves ([docs](docs/compare.md)). `python -m app.quote draft` also prices a quotation from a fee schedule ([docs](docs/quote.md)). `python -m app.patent chart` builds a draft claim chart from patent pages ([docs](docs/patent.md)).
+`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist and reports each finding as met, discrepancy, missing or unclear, with page and quoted words. Blocking findings need a named reviewer before `review` approves ([docs](docs/compare.md)). `python -m app.quote draft` prices a quotation from a fee schedule ([docs](docs/quote.md)). `python -m app.patent chart` builds a draft claim chart from patent pages and writes it as Markdown, Word and Excel ([docs](docs/patent.md)).
 
 ## Source view
 
-Each citation opens a side panel with the cited passage in its document: the text highlighted, the chunks above and below it, the document name and the place (a PDF page, which the loader already keeps, the sheet and cells of a workbook, or a chunk number). `GET /api/documents/{doc_id}/chunks/{chunk_id}?context=2` serves it. A Playwright test clicks a citation on the demo corpus and checks that the highlighted text is the cited chunk.
+Each citation opens a side panel with the cited passage in its document: the text highlighted, the chunks above and below it, the document name and the place (a PDF page, a workbook's sheet and cells, or a chunk number). `GET /api/documents/{doc_id}/chunks/{chunk_id}?context=2` serves it. A Playwright test clicks a citation on the demo corpus and checks that the highlighted text is the cited chunk.
 
 ![The source panel open on a cited passage of a PDF, with the chunks above and below it](docs/source-panel.png)
 
