@@ -1,0 +1,3 @@
+1. A robotic garden tool comprising: a control unit configured to perform an operation in a working area defined by a boundary; a sensor unit configured to detect the boundary and to generate a boundary signal; a communication unit configured to send a stop command to the control unit when the boundary signal is lost; and a battery configured to power the robotic garden tool for at least 90 minutes.
+2. The robotic garden tool according to claim 1, wherein the boundary is defined by a boundary wire.
+3. The robotic garden tool according to claim 1 or 2, wherein the communication unit is a radio transceiver.

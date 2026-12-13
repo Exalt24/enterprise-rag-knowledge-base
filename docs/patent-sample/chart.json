@@ -1,0 +1,78 @@
+{
+  "sha256": "2edc5722dd62feb1fe3c1ea8a3f776e66ffdf94aad1c2710dd359dadab90d550",
+  "cutoff": "2012-01-01",
+  "documents": [
+    "EP2547192B1",
+    "US8838291B2",
+    "US8942862B2"
+  ],
+  "rows": [
+    {
+      "index": 0,
+      "kind": "preamble",
+      "element": "A robotic garden tool",
+      "status": "DISCLOSED",
+      "score": 1.0,
+      "document": "EP2547192B1",
+      "ref": "claim 1",
+      "quote": "A method (300) for navigating a robotic garden tool (202) operating in a lawn (200) within a predetermined working area (204) defined by boundaries, the perimeter of the working area (204) being defined by a boundary wire (206), which robotic garden tool (202) is provided with at least one sensor unit (206) adapted to detect the boundaries, and wherein the robotic garden tool (202) is adapted to operate in the working area (204) in an i ...",
+      "missing": [],
+      "note": ""
+    },
+    {
+      "index": 1,
+      "kind": "element",
+      "element": "a control unit configured to perform an operation in a working area defined by a boundary",
+      "status": "DISCLOSED",
+      "score": 1.0,
+      "document": "US8838291B2",
+      "ref": "claim 1",
+      "quote": "1. A robotic garden tool comprising a control unit configured to control the robotic garden tool such that the robotic garden tool performs an operation in a working area, the working area at least partly being defined by a boundary, the boundary separates the working area from a non-working area, wherein the robotic garden tool is configured to detect the boundary, wherein the robotic garden tool is configured to receive a status signa ...",
+      "missing": [],
+      "note": ""
+    },
+    {
+      "index": 2,
+      "kind": "element",
+      "element": "a sensor unit configured to detect the boundary and to generate a boundary signal",
+      "status": "DISCLOSED",
+      "score": 1.0,
+      "document": "US8838291B2",
+      "ref": "[0055]",
+      "quote": "... change in the surface between the working area 204 and the non-grass surface 304 is considered partly as the boundary for distinguishing the working area 204 from non-working area. The surface detecting sensor sends appropriate signals to the control unit 104 on detection of change in surface. The control unit 104 further generates appropriate command signals for stopping the robotic garden tool 202 on detection surface changes. Altern ...",
+      "missing": [],
+      "note": ""
+    },
+    {
+      "index": 3,
+      "kind": "element",
+      "element": "a communication unit configured to send a stop command to the control unit when the boundary signal is lost",
+      "status": "PARTIAL",
+      "score": 0.62,
+      "document": "EP2547192B1",
+      "ref": "claim 12",
+      "quote": "... termined working area (204) defined by boundaries, the perimeter of the working area (204) being defined by a boundary wire (206), which working area (204) is divided into subareas (210-218), wherein the robotic garden tool (202) is adapted to operate in the working area (204) in an irregular pattern, the system (100) comprising: a signal source (104), adapted to send one or more signals (102) for defining the boundaries of the working ...",
+      "missing": [
+        "communic",
+        "stop",
+        "command",
+        "lost"
+      ],
+      "note": ""
+    },
+    {
+      "index": 4,
+      "kind": "element",
+      "element": "a battery configured to power the robotic garden tool for at least 90 minutes",
+      "status": "PARTIAL",
+      "score": 0.893,
+      "document": "US8942862B2",
+      "ref": "[0003]",
+      "quote": "The robotic garden tools, for example, but not limited to, robotic lawnmowers are widely used for grass cutting applications in a lawn. Typically, a robotic lawnmower is an autonomous robotic tool and uses a battery as the power source. Based on the operating load and duration, there is a need to recharge the battery of the robotic lawnmower periodically. As an autonomous robotic lawnmower work unattended, it is required to find a path ...",
+      "missing": [
+        "minut"
+      ],
+      "note": "figure not found in the passage: 90"
+    }
+  ]
+}

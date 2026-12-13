@@ -1,0 +1,27 @@
+{
+  "query": "\"robotic garden tool\" \"boundary wire\"",
+  "before": "2012-01-01",
+  "url": "https://patents.google.com/?q=%22robotic+garden+tool%22+%22boundary+wire%22&before=priority:20120101",
+  "hits": [
+    {
+      "number": "EP2547192B1",
+      "title": "Method and system for navigating a robotic garden tool",
+      "priority": "2010-03-17"
+    },
+    {
+      "number": "CN102844722B",
+      "title": "Robotic garden tool following a lead at a distance using multiple signals",
+      "priority": "2010-04-14"
+    },
+    {
+      "number": "US8838291B2",
+      "title": "Communication and safety device for boundary aided systems",
+      "priority": "2010-07-07"
+    },
+    {
+      "number": "US8942862B2",
+      "title": "Method and system for guiding a robotic garden tool to a predetermined position",
+      "priority": "2010-03-17"
+    }
+  ]
+}

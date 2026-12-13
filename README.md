@@ -95,7 +95,7 @@ The mixed archive holds a corrupt PDF, a password protected PDF, a fake workbook
 
 ## Compare two PDFs against requirements
 
-`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist and reports each finding as met, discrepancy, missing or unclear, with the page and the quoted words. A page with no text is flagged, never read as empty. Blocking findings need a named reviewer before `review` approves ([docs](docs/compare.md)). `python -m app.quote draft` also prices a quotation from a fee schedule and flags what a person must settle ([docs](docs/quote.md)).
+`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist and reports each finding as met, discrepancy, missing or unclear, with page and quoted words. Blocking findings need a named reviewer before `review` approves ([docs](docs/compare.md)). `python -m app.quote draft` also prices a quotation from a fee schedule ([docs](docs/quote.md)). python -m app.patent chart builds a draft claim chart from patent pages ([docs](docs/patent.md)).
 
 ## Source view
 
