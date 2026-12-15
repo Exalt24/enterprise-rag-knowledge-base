@@ -69,17 +69,17 @@ What it says: every method beats the chance rows by a wide margin. Hybrid did no
 
 **Unanswerable questions.** The evaluation defines abstention: it declines when the best chunk's score is below a threshold calibrated on a separate 16-question set (`backend/eval/calibration.jsonl`). With the real model (2026-10-23), 5 of the 10 unanswerable questions were declined (0.50, interval 0.20 to 0.80). 84% (vector) and 75% (hybrid) of the answerable ones were kept. That is weak: it wrongly declines paraphrase questions.
 
+## LlamaIndex retrieval path
+
+[`llamaindex_retrieval.py`](backend/app/services/llamaindex_retrieval.py) runs plain vector retrieval through LlamaIndex 0.14.26 (`QdrantVectorStore`, `VectorStoreIndex`, `RetrieverQueryEngine`, no LLM call) over this service's own collection and embedder. `RETRIEVAL_BACKEND=llamaindex` switches `RetrievalService.retrieve` to it.
+
+**Measured 2026-12-15**, answerable evaluation questions (n=32), repo model: LlamaIndex and the vector search both score hit@1 0.75, hit@3 0.94, MRR 0.82, same top 5 order on every question. That is parity, not an improvement: one cosine score, the same vectors. Rerun: `pip install -r requirements-llamaindex.txt`, `python eval/llamaindex_compare.py --embedder real`. Details: [docs/llamaindex.md](docs/llamaindex.md).
+
+**Limits:** dense retrieval only, no LLM synthesis, no live Qdrant, Ollama or API run.
+
 ## Archive ingestion with Hatchet
 
-A data room arrives as one zip. `ingest_archive` runs on [Hatchet](https://docs.hatchet.run) (Python SDK 1.45.1, self-hosted `hatchet-lite`, no cloud account): it checks the zip, then starts one run per file that parses, chunks, embeds and upserts it with this repo's own loader, chunker and vector store. The same bytes are never indexed twice, a bad file is recorded without stopping the rest, and only an outage is retried. `POST /api/ingest/archive` starts it and `GET /api/ingest/{run_id}` returns the result table. Rules, guards and tests: [docs/ingestion.md](docs/ingestion.md).
-
-```bash
-docker compose -f docker-compose.hatchet.yml up -d --wait postgres hatchet-lite qdrant
-export HATCHET_CLIENT_TOKEN=$(docker compose -f docker-compose.hatchet.yml exec -T hatchet-lite /hatchet-admin token create --config /config --tenant-id 707d0855-80ab-4e1f-a156-f1c4546cbf52)
-docker compose -f docker-compose.hatchet.yml --profile worker up -d --build worker
-python backend/eval/archive_fixture.py ingest-data/room.zip --files 300
-docker compose -f docker-compose.hatchet.yml --profile worker run --rm worker python -m app.workflows run /data/room.zip
-```
+A data room arrives as one zip. `ingest_archive` runs on [Hatchet](https://docs.hatchet.run) (Python SDK 1.45.1, self-hosted `hatchet-lite`, no cloud account): it checks the zip, then starts one run per file that parses, chunks, embeds and upserts it with this repo's own loader, chunker and vector store. The same bytes are never indexed twice, a bad file is recorded without stopping the rest, and only an outage is retried. `POST /api/ingest/archive` starts it and `GET /api/ingest/{run_id}` returns the result table. Commands, rules, guards and tests: [docs/ingestion.md](docs/ingestion.md).
 
 **Measured on 2026-11-10**, one worker, a laptop class CPU, the repo's fastembed model, archives from `eval/archive_fixture.py` (invented text). Seconds run from the start of the zip check to the last file.
 
@@ -89,17 +89,17 @@ docker compose -f docker-compose.hatchet.yml --profile worker run --rm worker py
 | the same archive again | 300 | nothing written, 295 skipped, the same 5 fail again | 6.3 |
 | small generated text files | 3000 | 3000 ingested (4125 chunks), 0 failed | 481.4 |
 
-The mixed archive holds a corrupt PDF, a password protected PDF, a fake workbook, a nested zip and a `.png`. Each failed with its own reason and every other file was stored. From submit to done the runs took 42.8, 9.1 and 484 seconds, since a run also waits to be scheduled. The rerun parsed only the three unreadable files again.
+The mixed archive holds a corrupt PDF, a password protected PDF, a fake workbook, a nested zip and a `.png`. Each failed with its own reason and every other file was stored. The rerun parsed only the three unreadable files again. From submit to done the runs took 42.8, 9.1 and 484 seconds, since a run also waits to be scheduled.
 
 **Limits:** built on hatchet-lite, Hatchet's development image, as one worker on one machine, and the API and worker share a spool folder. The SDK's worker needs POSIX, so on Windows it runs in Docker. Once a task sat queued for about four minutes until another run woke the scheduler (lite v0.114.2); I did not find why.
 
 ## Compare two PDFs against requirements
 
-`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist and reports each finding as met, discrepancy, missing or unclear, with page and quoted words. Blocking findings need a named reviewer before `review` approves ([docs](docs/compare.md)). `python -m app.quote draft` prices a quotation from a fee schedule ([docs](docs/quote.md)). `python -m app.patent chart` builds a draft claim chart from patent pages and writes it as Markdown, Word and Excel ([docs](docs/patent.md)).
+`python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist, and blocking findings need a named reviewer ([docs](docs/compare.md)). Also `python -m app.quote draft` ([docs](docs/quote.md)) and `python -m app.patent chart` ([docs](docs/patent.md)).
 
 ## Source view
 
-Each citation opens a side panel with the cited passage in its document: the text highlighted, the chunks above and below it, the document name and the place (a PDF page, a workbook's sheet and cells, or a chunk number). `GET /api/documents/{doc_id}/chunks/{chunk_id}?context=2` serves it. A Playwright test clicks a citation on the demo corpus and checks that the highlighted text is the cited chunk.
+Each citation opens a side panel with the cited passage in its document: the text highlighted, the chunks above and below it, the document name and the place (a PDF page, a workbook's sheet and cells, or a chunk number). `GET /api/documents/{doc_id}/chunks/{chunk_id}?context=2` serves it.
 
 ![The source panel open on a cited passage of a PDF, with the chunks above and below it](docs/source-panel.png)
 
@@ -137,7 +137,7 @@ None of these needs a running service, a model download, a key or a network.
 
 ## Stack
 
-Python 3.13, FastAPI, LangChain, LangGraph, Qdrant, Redis, fastembed or sentence-transformers (all-MiniLM-L6-v2), rank-bm25, Groq, Ollama, Vertex AI, Next.js 16, React 19, TypeScript, Tailwind CSS.
+Python 3.13, FastAPI, LangChain, LlamaIndex, LangGraph, Qdrant, Redis, fastembed or sentence-transformers (all-MiniLM-L6-v2), rank-bm25, Groq, Ollama, Vertex AI, Next.js 16, React 19, TypeScript, Tailwind CSS.
 
 ## License
 

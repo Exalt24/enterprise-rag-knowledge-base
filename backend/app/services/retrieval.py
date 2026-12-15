@@ -64,6 +64,14 @@ class RetrievalService:
         """
         k = k or settings.retrieval_top_k
 
+        if settings.retrieval_backend == "llamaindex":
+            from app.services.llamaindex_retrieval import live_retrieval
+
+            documents, scores = live_retrieval().retrieve(query, k=k)
+            return RetrievalResult(
+                query=query, documents=documents, scores=scores if with_scores else [], num_results=len(documents)
+            )
+
         if with_scores:
             # Get results with similarity scores
             results_with_scores = self.vector_store.search_with_scores(query, k=k)

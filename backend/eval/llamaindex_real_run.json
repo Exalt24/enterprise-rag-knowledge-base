@@ -1,0 +1,831 @@
+{
+  "n": 32,
+  "n_by_category": {
+    "direct": 12,
+    "multi-document": 8,
+    "paraphrase": 12
+  },
+  "depth": 5,
+  "summary": {
+    "vector": {
+      "all": {
+        "hit@1": 0.75,
+        "hit@3": 0.9375,
+        "mrr": 0.8229166666666666,
+        "recall@5": 0.859375
+      },
+      "direct": {
+        "hit@1": 0.9166666666666666,
+        "hit@3": 1.0,
+        "mrr": 0.9583333333333334,
+        "recall@5": 1.0
+      },
+      "multi-document": {
+        "hit@1": 0.625,
+        "hit@3": 1.0,
+        "mrr": 0.7708333333333334,
+        "recall@5": 0.6875
+      },
+      "paraphrase": {
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.8333333333333334,
+        "mrr": 0.7222222222222222,
+        "recall@5": 0.8333333333333334
+      }
+    },
+    "llamaindex": {
+      "all": {
+        "hit@1": 0.75,
+        "hit@3": 0.9375,
+        "mrr": 0.8229166666666666,
+        "recall@5": 0.859375
+      },
+      "direct": {
+        "hit@1": 0.9166666666666666,
+        "hit@3": 1.0,
+        "mrr": 0.9583333333333334,
+        "recall@5": 1.0
+      },
+      "multi-document": {
+        "hit@1": 0.625,
+        "hit@3": 1.0,
+        "mrr": 0.7708333333333334,
+        "recall@5": 0.6875
+      },
+      "paraphrase": {
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.8333333333333334,
+        "mrr": 0.7222222222222222,
+        "recall@5": 0.8333333333333334
+      }
+    },
+    "llamaindex-own": {
+      "all": {
+        "hit@1": 0.75,
+        "hit@3": 0.9375,
+        "mrr": 0.8229166666666666,
+        "recall@5": 0.859375
+      },
+      "direct": {
+        "hit@1": 0.9166666666666666,
+        "hit@3": 1.0,
+        "mrr": 0.9583333333333334,
+        "recall@5": 1.0
+      },
+      "multi-document": {
+        "hit@1": 0.625,
+        "hit@3": 1.0,
+        "mrr": 0.7708333333333334,
+        "recall@5": 0.6875
+      },
+      "paraphrase": {
+        "hit@1": 0.6666666666666666,
+        "hit@3": 0.8333333333333334,
+        "mrr": 0.7222222222222222,
+        "recall@5": 0.8333333333333334
+      }
+    }
+  },
+  "same_ranking_as_vector": {
+    "llamaindex": 32,
+    "llamaindex-own": 32
+  },
+  "ranks": {
+    "d01": {
+      "vector": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#6"
+      ]
+    },
+    "d02": {
+      "vector": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#0"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#0"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#0"
+      ]
+    },
+    "d03": {
+      "vector": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#3",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#3",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "risk-register-procedure.md#3",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1"
+      ]
+    },
+    "d04": {
+      "vector": [
+        "risk-register-procedure.md#3",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#3",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#3",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#6"
+      ]
+    },
+    "d05": {
+      "vector": [
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#2",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#2",
+        "risk-register-procedure.md#6"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#2",
+        "risk-register-procedure.md#6"
+      ]
+    },
+    "d06": {
+      "vector": [
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ]
+    },
+    "d07": {
+      "vector": [
+        "change-control-procedure.md#2",
+        "change-control-procedure.md#3",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#2",
+        "change-control-procedure.md#3",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#2",
+        "change-control-procedure.md#3",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1",
+        "change-control-procedure.md#5"
+      ]
+    },
+    "d08": {
+      "vector": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ]
+    },
+    "d09": {
+      "vector": [
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#2",
+        "monthly-cost-report-guide.md#0"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#2",
+        "monthly-cost-report-guide.md#0"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#2",
+        "monthly-cost-report-guide.md#0"
+      ]
+    },
+    "d10": {
+      "vector": [
+        "monthly-cost-report-guide.md#3",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#2"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#3",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#2"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#3",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#2"
+      ]
+    },
+    "d11": {
+      "vector": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#4",
+        "change-control-procedure.md#6"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#4",
+        "change-control-procedure.md#6"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#4",
+        "change-control-procedure.md#6"
+      ]
+    },
+    "d12": {
+      "vector": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#5"
+      ]
+    },
+    "p01": {
+      "vector": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "lessons-learned-note.md#6",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1"
+      ]
+    },
+    "p02": {
+      "vector": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#2",
+        "risk-register-procedure.md#3",
+        "risk-register-procedure.md#1",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3"
+      ]
+    },
+    "p03": {
+      "vector": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#5",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#5",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#2",
+        "lessons-learned-note.md#2",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#5",
+        "risk-register-procedure.md#1"
+      ]
+    },
+    "p04": {
+      "vector": [
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#6",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#6",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#0",
+        "change-control-procedure.md#6",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#4",
+        "change-control-procedure.md#3"
+      ]
+    },
+    "p05": {
+      "vector": [
+        "change-control-procedure.md#5",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#5",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#5",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#1"
+      ]
+    },
+    "p06": {
+      "vector": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#6",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#1"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#6",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#1"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5",
+        "change-control-procedure.md#6",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#1"
+      ]
+    },
+    "p07": {
+      "vector": [
+        "monthly-cost-report-guide.md#2",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#1",
+        "change-control-procedure.md#5",
+        "monthly-cost-report-guide.md#0"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#2",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#1",
+        "change-control-procedure.md#5",
+        "monthly-cost-report-guide.md#0"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#2",
+        "change-control-procedure.md#3",
+        "monthly-cost-report-guide.md#1",
+        "change-control-procedure.md#5",
+        "monthly-cost-report-guide.md#0"
+      ]
+    },
+    "p08": {
+      "vector": [
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#2"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#2"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#0",
+        "risk-register-procedure.md#0",
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#2"
+      ]
+    },
+    "p09": {
+      "vector": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#2"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#2"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#0",
+        "monthly-cost-report-guide.md#1",
+        "monthly-cost-report-guide.md#5",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#2"
+      ]
+    },
+    "p10": {
+      "vector": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#4",
+        "lessons-learned-note.md#5",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#4",
+        "lessons-learned-note.md#5",
+        "risk-register-procedure.md#1"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#6",
+        "lessons-learned-note.md#4",
+        "lessons-learned-note.md#5",
+        "risk-register-procedure.md#1"
+      ]
+    },
+    "p11": {
+      "vector": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#3"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#3"
+      ]
+    },
+    "p12": {
+      "vector": [
+        "lessons-learned-note.md#3",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#4"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#3",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#4"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#3",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#4"
+      ]
+    },
+    "m01": {
+      "vector": [
+        "risk-register-procedure.md#6",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#0"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#6",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#0"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#6",
+        "change-control-procedure.md#4",
+        "lessons-learned-note.md#1",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#0"
+      ]
+    },
+    "m02": {
+      "vector": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#2"
+      ],
+      "llamaindex": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#2"
+      ],
+      "llamaindex-own": [
+        "monthly-cost-report-guide.md#4",
+        "lessons-learned-note.md#4",
+        "change-control-procedure.md#6",
+        "risk-register-procedure.md#5",
+        "risk-register-procedure.md#2"
+      ]
+    },
+    "m03": {
+      "vector": [
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#4",
+        "risk-register-procedure.md#4",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#3"
+      ],
+      "llamaindex": [
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#4",
+        "risk-register-procedure.md#4",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#3"
+      ],
+      "llamaindex-own": [
+        "risk-register-procedure.md#5",
+        "monthly-cost-report-guide.md#4",
+        "risk-register-procedure.md#4",
+        "risk-register-procedure.md#3",
+        "monthly-cost-report-guide.md#3"
+      ]
+    },
+    "m04": {
+      "vector": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#2",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#4"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#2",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#4"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#0",
+        "lessons-learned-note.md#2",
+        "lessons-learned-note.md#1",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#4"
+      ]
+    },
+    "m05": {
+      "vector": [
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#5"
+      ]
+    },
+    "m06": {
+      "vector": [
+        "lessons-learned-note.md#6",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3",
+        "risk-register-procedure.md#2",
+        "monthly-cost-report-guide.md#5"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#6",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3",
+        "risk-register-procedure.md#2",
+        "monthly-cost-report-guide.md#5"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#6",
+        "monthly-cost-report-guide.md#2",
+        "monthly-cost-report-guide.md#3",
+        "risk-register-procedure.md#2",
+        "monthly-cost-report-guide.md#5"
+      ]
+    },
+    "m07": {
+      "vector": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#1",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#0"
+      ],
+      "llamaindex": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#1",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#0"
+      ],
+      "llamaindex-own": [
+        "change-control-procedure.md#4",
+        "change-control-procedure.md#1",
+        "lessons-learned-note.md#1",
+        "change-control-procedure.md#6",
+        "change-control-procedure.md#0"
+      ]
+    },
+    "m08": {
+      "vector": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#6"
+      ],
+      "llamaindex": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#6"
+      ],
+      "llamaindex-own": [
+        "lessons-learned-note.md#5",
+        "lessons-learned-note.md#6",
+        "change-control-procedure.md#3",
+        "lessons-learned-note.md#0",
+        "change-control-procedure.md#6"
+      ]
+    }
+  }
+}

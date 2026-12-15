@@ -157,6 +157,15 @@ class Settings(BaseSettings):
         description="Number of documents to retrieve per query"
     )
 
+    retrieval_backend: str = Field(
+        default="langchain",
+        description=(
+            "Which library runs plain vector retrieval: langchain (the default) or llamaindex "
+            "(app/services/llamaindex_retrieval.py, over the same Qdrant collection). Hybrid search "
+            "keeps its own path. Set with RETRIEVAL_BACKEND."
+        ),
+    )
+
     # Performance
     request_timeout: int = Field(
         default=30,

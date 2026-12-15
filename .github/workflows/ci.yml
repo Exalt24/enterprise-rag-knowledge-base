@@ -54,6 +54,15 @@ jobs:
           start=$(date +%s)
           pip install -r requirements-hatchet.txt
           echo "Hatchet SDK install took $(( $(date +%s) - start )) seconds" | tee -a "$GITHUB_STEP_SUMMARY"
+      # LlamaIndex retrieval path: two packages on top of the same install. The tests run it against the repo's own
+      # vector search on the 32 answerable evaluation questions (hashing embedder, in-memory Qdrant), then the mutation
+      # check breaks the module one way at a time and requires a failing test each time.
+      - name: Install LlamaIndex
+        run: pip install -r requirements-llamaindex.txt
+      - name: LlamaIndex retrieval tests
+        run: python -m pytest tests/test_llamaindex_retrieval.py
+      - name: LlamaIndex mutation check
+        run: python eval/llamaindex_mutation_check.py
       # Pinned test files only. The other files in tests/ need a running backend on :8001 or Qdrant and an LLM,
       # and backend/test_setup.py is a script that starts services at import and calls exit(1); a bare
       # `pytest` collects all of them and errors, which is why this step used to be dropped. pytest.ini
