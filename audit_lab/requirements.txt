@@ -10,3 +10,5 @@ pinecone==11.1.0
 scikit-learn==1.10.0
 requests==2.34.2
 pytest==9.2.0
+fakesnow==0.14.2
+snowflake-connector-python==5.4.0
