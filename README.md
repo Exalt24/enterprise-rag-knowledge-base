@@ -77,6 +77,10 @@ What it says: every method beats the chance rows by a wide margin. Hybrid did no
 
 **Limits:** dense retrieval only, no LLM synthesis, no live Qdrant, Ollama or API run.
 
+## Audit evidence lab
+
+[`audit_lab/`](audit_lab/) tests every row of a payment ledger, keeps the evidence in a Neo4j knowledge graph, indexes policies in Pinecone Local and scores retrieval with Ragas, LangSmith and Braintrust, all offline. A DSPy step over a local model suggests a reason and can never close an exception.
+
 ## Archive ingestion with Hatchet
 
 A data room arrives as one zip. `ingest_archive` runs on [Hatchet](https://docs.hatchet.run) (Python SDK 1.45.1, self-hosted `hatchet-lite`, no cloud account): it checks the zip, then starts one run per file that parses, chunks, embeds and upserts it with this repo's own loader, chunker and vector store. The same bytes are never indexed twice, a bad file is recorded without stopping the rest, and only an outage is retried. `POST /api/ingest/archive` starts it and `GET /api/ingest/{run_id}` returns the result table. Commands, rules, guards and tests: [docs/ingestion.md](docs/ingestion.md).
