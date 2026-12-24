@@ -79,7 +79,7 @@ What it says: every method beats the chance rows by a wide margin. Hybrid did no
 
 ## Audit evidence lab
 
-[`audit_lab/`](audit_lab/) tests every row of a payment ledger, keeps the evidence in a Neo4j knowledge graph, indexes policies in Pinecone Local and scores retrieval with Ragas, LangSmith and Braintrust, all offline. A DSPy step over a local model suggests a reason and can never close an exception. The duplicate and self approval rules also run as Snowflake SQL on fakesnow, a local stand-in.
+[`audit_lab/`](audit_lab/) tests every row of a payment ledger, keeps the evidence in a Neo4j knowledge graph, indexes policies in Pinecone Local and scores retrieval with Ragas, LangSmith and Braintrust, all offline. A DSPy step over a local model suggests a reason and can never close an exception. The triage step was run with qwen3.5:4b and with Mistral through Ollama, and the duplicate and self approval rules also run as Snowflake SQL on fakesnow, a local stand-in.
 
 ## Archive ingestion with Hatchet
 
