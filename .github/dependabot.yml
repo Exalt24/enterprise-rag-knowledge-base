@@ -9,6 +9,10 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # langchain-qdrant 1.2.0 requires qdrant-client below 1.16, so a group holding it cannot install; lift when a release accepts the current client
+    ignore:
+      - dependency-name: "langchain-qdrant"
+        versions: [">=1.2.0"]
   - package-ecosystem: npm
     directory: "/frontend"
     schedule:
