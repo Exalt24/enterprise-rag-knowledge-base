@@ -1,0 +1,26 @@
+{
+  "name": "knowledge-base-cms",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Strapi 5 content source for the articles pages of the knowledge base",
+  "scripts": {
+    "develop": "strapi develop",
+    "build": "strapi build",
+    "start": "strapi start"
+  },
+  "dependencies": {
+    "@strapi/plugin-users-permissions": "5.68.0",
+    "@strapi/strapi": "5.68.0",
+    "better-sqlite3": "12.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0",
+    "styled-components": "^6.1.19"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x"
+  }
+}

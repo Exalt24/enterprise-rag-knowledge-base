@@ -109,6 +109,12 @@ Each citation opens a side panel with the cited passage in its document: the tex
 
 **Limits:** chunks stored before this change have no ids and are not clickable until re-uploaded. The highlight is the whole chunk. Text only, no page image, no sign-in. More: [docs/source-view.md](docs/source-view.md).
 
+## Articles from a headless CMS
+
+The front end serves articles from Strapi 5 ([`cms/`](cms/)) at `/articles`, and [`cms/wordpress-import`](cms/wordpress-import/import.mjs) moves a WordPress export into it: published posts only, cleaned HTML, and a permanent redirect from each old permalink to its new page. A second run creates nothing, and an edited post updates its own row. It was run end to end with a local Strapi on SQLite and a sample export written in WordPress's format: 2 posts created, a draft and a page skipped, the old URL answering 308 to the new one, and a public write refused with 403.
+
+Commands and limits (posts only so far): [docs/cms.md](docs/cms.md).
+
 ## MCP server (read-only, local)
 
 **Use case:** a Claude Code or other MCP client asks this knowledge base questions and gets cited answers through three read-only tools (`search_documents`, `ask_question`, `list_documents`), served by [`backend/mcp_server/server.py`](backend/mcp_server/server.py) over stdio on the official Python SDK (Python 3.11 or newer). Register it with `claude mcp add enterprise-rag -e QDRANT_URL=http://localhost:6333 -- python /abs/backend/mcp_server/server.py`. Tools, `--demo-corpus` (no Qdrant, no model) and errors: [docs/mcp-server.md](docs/mcp-server.md).

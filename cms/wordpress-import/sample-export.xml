@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- A small sample in WordPress's export format (WXR 1.2), written for this repository. -->
+<rss version="2.0"
+  xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"
+  xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>Sample Company Blog</title>
+  <link>https://blog.example.com</link>
+  <wp:wxr_version>1.2</wp:wxr_version>
+
+  <item>
+    <title>Leave requests and public holidays</title>
+    <link>https://blog.example.com/2025/03/leave-requests/</link>
+    <excerpt:encoded><![CDATA[How to file leave and which holidays are paid.]]></excerpt:encoded>
+    <content:encoded><![CDATA[<!-- wp:paragraph -->
+<p>File a leave request two weeks ahead in the HR system.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul><li>National holidays are paid.</li><li>Carry over up to five days.</li></ul>
+<!-- /wp:list -->]]></content:encoded>
+    <wp:post_id>101</wp:post_id>
+    <wp:post_date_gmt><![CDATA[2025-03-04 02:15:00]]></wp:post_date_gmt>
+    <wp:post_name><![CDATA[leave-requests]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+  </item>
+
+  <item>
+    <title>Setting up your laptop</title>
+    <link>https://blog.example.com/2025/04/laptop-setup/</link>
+    <excerpt:encoded><![CDATA[]]></excerpt:encoded>
+    <content:encoded><![CDATA[Sign in with your work account first.
+
+Turn on disk encryption, then install the password manager.<script>alert("old tracking snippet")</script>]]></content:encoded>
+    <wp:post_id>102</wp:post_id>
+    <wp:post_date_gmt><![CDATA[2025-04-11 08:00:00]]></wp:post_date_gmt>
+    <wp:post_name><![CDATA[laptop-setup]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+  </item>
+
+  <item>
+    <title>Unfinished draft</title>
+    <link>https://blog.example.com/?p=103</link>
+    <content:encoded><![CDATA[<p>Not ready.</p>]]></content:encoded>
+    <wp:post_id>103</wp:post_id>
+    <wp:post_date_gmt><![CDATA[0000-00-00 00:00:00]]></wp:post_date_gmt>
+    <wp:post_name><![CDATA[]]></wp:post_name>
+    <wp:status><![CDATA[draft]]></wp:status>
+    <wp:post_type><![CDATA[post]]></wp:post_type>
+  </item>
+
+  <item>
+    <title>About us</title>
+    <link>https://blog.example.com/about/</link>
+    <content:encoded><![CDATA[<p>A page, not a post.</p>]]></content:encoded>
+    <wp:post_id>104</wp:post_id>
+    <wp:post_date_gmt><![CDATA[2025-01-02 00:00:00]]></wp:post_date_gmt>
+    <wp:post_name><![CDATA[about]]></wp:post_name>
+    <wp:status><![CDATA[publish]]></wp:status>
+    <wp:post_type><![CDATA[page]]></wp:post_type>
+  </item>
+</channel>
+</rss>

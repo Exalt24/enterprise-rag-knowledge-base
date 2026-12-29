@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "An article, imported from WordPress or written in the Strapi admin"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "wpId": { "type": "integer", "unique": true },
+    "excerpt": { "type": "text" },
+    "body": { "type": "richtext" },
+    "oldPath": { "type": "string" },
+    "wpPublishedAt": { "type": "datetime" }
+  }
+}

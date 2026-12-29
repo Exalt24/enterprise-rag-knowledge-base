@@ -129,3 +129,6 @@ hatchet-integration-logs.txt
 frontend/test-results/
 frontend/playwright-report/
 frontend/AGENTS.md
+
+# Written by cms/wordpress-import
+frontend/redirects.generated.json

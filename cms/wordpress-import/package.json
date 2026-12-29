@@ -1,0 +1,13 @@
+{
+  "name": "wordpress-import",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.12.2",
+    "sanitize-html": "2.19.0"
+  }
+}

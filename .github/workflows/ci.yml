@@ -218,3 +218,8 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      # The WordPress to Strapi importer: parsing, cleaning, redirects and a second run that creates nothing, against a
+      # stand-in fetch. It has its own small package, so Strapi itself is not installed here.
+      - name: WordPress import tests
+        working-directory: "cms/wordpress-import"
+        run: npm ci && npm test
