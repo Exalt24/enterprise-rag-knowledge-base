@@ -1,19 +1,16 @@
 name: Keep cloud services alive
 
-# Qdrant Cloud suspends a free cluster after a week without requests and deletes it after four. The deployed API's Redis is
-# a Render Key Value instance, reachable only inside Render and not removed for inactivity, so only Qdrant is pinged here
-# (keep_alive.py still pings Redis when REDIS_URL is set).
-# GitHub switches a scheduled workflow off after 60 days without repository activity, which is how the first version of
-# this file stopped pinging, so the last step re-enables the workflow on every run to reset that clock.
+# Run by hand. The schedule was taken out on 2026-12-30: the Qdrant Cloud cluster these secrets name no longer exists, and
+# a new free cluster asks for a payment method on the account. The deployed API's Redis is a Render Key Value instance,
+# reachable only inside Render, so only Qdrant is pinged here (keep_alive.py still pings Redis when REDIS_URL is set).
+# Once a cluster exists again, set QDRANT_URL and QDRANT_API_KEY and add `schedule: - cron: "17 2 */3 * *"`: Qdrant
+# suspends a free cluster after a week without requests and deletes it after four.
 
 on:
-  schedule:
-    - cron: "17 2 */3 * *"
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: keep-alive
@@ -35,8 +32,3 @@ jobs:
           QDRANT_URL: ${{ secrets.QDRANT_URL }}
           QDRANT_API_KEY: ${{ secrets.QDRANT_API_KEY }}
         run: python backend/keep_alive.py
-      - name: Keep the schedule enabled
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/keep-alive.yml/enable"
