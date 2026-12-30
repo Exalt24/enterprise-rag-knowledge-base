@@ -111,6 +111,12 @@ jobs:
         run: python -m pytest tests/test_patent.py
       - name: Claim chart mutation check
         run: python tests/mutation_check_patent.py
+      # Drawing symbol counts (app/drawings): the committed ONNX model runs on CPU over synthetic floor plans it was not trained
+      # on, the tiling is checked on random pages, and the Roboflow client talks to a stand-in server. No GPU, no download.
+      - name: Install drawing detector
+        run: pip install -r requirements-drawings.txt
+      - name: Drawing detector and Roboflow client tests
+        run: python -m pytest tests/test_drawings.py tests/test_drawings_roboflow.py
       - name: Deterministic evaluation check
         run: python eval/run_eval.py --check
       # The ingestion mutants run in their own job below, so this one keeps its old length.

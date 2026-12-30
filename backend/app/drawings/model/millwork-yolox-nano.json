@@ -1,0 +1,21 @@
+{
+  "architecture": "YOLOX-nano",
+  "classes": [
+    "door",
+    "window",
+    "cabinet"
+  ],
+  "tile": 640,
+  "dpi": 110,
+  "confidence": 0.75,
+  "trained_on": "700 synthetic sheets from synth.py, seeds 0 to 699",
+  "steps": 2800,
+  "batch": 16,
+  "seed": 0,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "peak_gpu_gb": 4.48,
+  "training_seconds": 487,
+  "yolox_commit": "6ddff4824372906469a7fae2dc3206c7aa4bbaee",
+  "licence": "YOLOX code and COCO nano weights: Apache-2.0, Copyright Megvii Inc.",
+  "confidence_chosen_on": "100 validation sheets, best F1"
+}

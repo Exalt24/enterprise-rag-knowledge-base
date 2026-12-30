@@ -101,6 +101,14 @@ The mixed archive holds a corrupt PDF, a password protected PDF, a fake workbook
 
 `python -m app.compare compare a.pdf b.pdf --requirements requirements.json --out report.json` checks two PDFs against a checklist, and blocking findings need a named reviewer ([docs](docs/compare.md)). Also `python -m app.quote draft` ([docs](docs/quote.md)) and `python -m app.patent chart` ([docs](docs/patent.md)).
 
+## Count symbols on drawing PDFs
+
+`python -m app.drawings detect plan.pdf --out out/` renders each page, finds doors, windows and cabinets with a YOLOX-nano model (a YOLO-family detector, run on CPU with ONNX Runtime) and writes the counts, the boxes and a marked-up page. The same tiles can go to a model hosted on Roboflow with `--roboflow project/version`.
+
+![A synthetic floor plan with a box on each door, window and cabinet](docs/drawings-detections.png)
+
+I trained the YOLOX model on synthetic floor plans that the repo draws itself, and measured it on more of them. On 200 held-out sheets from the same generator it scored 99.9% precision and 100% recall. On 200 sheets in a drawing style it never saw, precision fell to 93.8% (cabinets 88.7%, mostly hatched wall read as a cabinet) with 99.8% recall. The Roboflow client is tested against a stand-in server, and was run live once on one synthetic sheet with two public models that other people published on Roboflow Universe. Details and limits: [docs/drawings.md](docs/drawings.md).
+
 ## Source view
 
 Each citation opens a side panel with the cited passage in its document: the text highlighted, the chunks above and below it, the document name and the place (a PDF page, a workbook's sheet and cells, or a chunk number). `GET /api/documents/{doc_id}/chunks/{chunk_id}?context=2` serves it.
@@ -147,7 +155,7 @@ None of these needs a running service, a model download, a key or a network.
 
 ## Stack
 
-Python 3.13, FastAPI, LangChain, LlamaIndex, LangGraph, Qdrant, Redis, fastembed or sentence-transformers (all-MiniLM-L6-v2), rank-bm25, Groq, Ollama, Vertex AI, Next.js 16, React 19, TypeScript, Tailwind CSS.
+Python 3.13, FastAPI, LangChain, LlamaIndex, LangGraph, Qdrant, Redis, fastembed or sentence-transformers (all-MiniLM-L6-v2), rank-bm25, Groq, Ollama, Vertex AI, YOLOX on ONNX Runtime, Next.js 16, React 19, TypeScript, Tailwind CSS.
 
 ## License
 

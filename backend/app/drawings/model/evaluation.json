@@ -1,0 +1,101 @@
+{
+  "confidence": 0.75,
+  "splits": [
+    {
+      "split": "test",
+      "style": "train",
+      "sheets": 200,
+      "seeds": [
+        20000,
+        20199
+      ],
+      "iou": 0.5,
+      "scores": {
+        "door": {
+          "symbols": 1127,
+          "true_positives": 1127,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "window": {
+          "symbols": 1885,
+          "true_positives": 1885,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.9979,
+          "recall": 1.0,
+          "f1": 0.9989
+        },
+        "cabinet": {
+          "symbols": 3764,
+          "true_positives": 3764,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "all": {
+          "symbols": 6776,
+          "true_positives": 6776,
+          "false_positives": 4,
+          "false_negatives": 0,
+          "precision": 0.9994,
+          "recall": 1.0,
+          "f1": 0.9997
+        }
+      }
+    },
+    {
+      "split": "shifted",
+      "style": "shifted",
+      "sheets": 200,
+      "seeds": [
+        30000,
+        30199
+      ],
+      "iou": 0.5,
+      "scores": {
+        "door": {
+          "symbols": 1155,
+          "true_positives": 1152,
+          "false_positives": 0,
+          "false_negatives": 3,
+          "precision": 1.0,
+          "recall": 0.9974,
+          "f1": 0.9987
+        },
+        "window": {
+          "symbols": 2906,
+          "true_positives": 2902,
+          "false_positives": 8,
+          "false_negatives": 4,
+          "precision": 0.9973,
+          "recall": 0.9986,
+          "f1": 0.9979
+        },
+        "cabinet": {
+          "symbols": 4280,
+          "true_positives": 4273,
+          "false_positives": 544,
+          "false_negatives": 7,
+          "precision": 0.8871,
+          "recall": 0.9984,
+          "f1": 0.9394
+        },
+        "all": {
+          "symbols": 8341,
+          "true_positives": 8327,
+          "false_positives": 552,
+          "false_negatives": 14,
+          "precision": 0.9378,
+          "recall": 0.9983,
+          "f1": 0.9671
+        }
+      }
+    }
+  ]
+}

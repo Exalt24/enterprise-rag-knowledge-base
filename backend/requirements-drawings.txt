@@ -1,0 +1,7 @@
+# Drawing symbol counts (app/drawings): run the bundled ONNX model on CPU. All permissive licences; no torch.
+onnxruntime>=1.20
+numpy>=1.26
+pillow>=10.1
+pypdfium2==5.16.1
+# writes the synthetic floor plans used by `sample`, `evaluate` and the tests
+reportlab==5.2.0

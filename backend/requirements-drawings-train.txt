@@ -1,0 +1,13 @@
+# Only for retraining the drawing detector on a GPU machine (python -m app.drawings.train). The service and CI do not install this.
+# torch and torchvision come from the CUDA index that matches the driver, for example:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+# YOLOX is used from a git checkout (Apache-2.0): git clone https://github.com/Megvii-BaseDetection/YOLOX
+-r requirements-drawings.txt
+loguru
+opencv-python-headless
+psutil
+tabulate
+thop
+tqdm
+pycocotools
+onnx
