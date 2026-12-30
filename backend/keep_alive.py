@@ -5,50 +5,60 @@ Pings free-tier cloud services to prevent inactivity deletion:
 - Qdrant Cloud: Suspends after 1 week, deletes after 4 weeks
 - Redis Cloud: Deletes after 30 days
 
-Run at least every 5 days to keep both alive.
+.github/workflows/keep-alive.yml runs it every 3 days.
 
 Usage:
     python keep_alive.py
+
+Exit code 1 when a ping fails, or when no service is configured at all: a run that pinged nothing
+must not look like a working one.
 """
 
 import os
 import sys
-from dotenv import load_dotenv
 
-load_dotenv()
 
-failures = 0
+def ping_qdrant(url: str, key: str) -> str:
+    from qdrant_client import QdrantClient
 
-# --- Qdrant Cloud ---
-qdrant_url = os.getenv("QDRANT_URL")
-qdrant_key = os.getenv("QDRANT_API_KEY")
+    client = QdrantClient(url=url, api_key=key, timeout=30.0)
+    return f"{len(client.get_collections().collections)} collection(s)"
 
-if qdrant_url and qdrant_key:
-    try:
-        from qdrant_client import QdrantClient
-        client = QdrantClient(url=qdrant_url, api_key=qdrant_key, timeout=10.0)
-        collections = client.get_collections()
-        print(f"[OK] Qdrant alive - {len(collections.collections)} collection(s)")
-    except Exception as e:
-        print(f"[ERROR] Qdrant ping failed: {e}")
-        failures += 1
-else:
-    print("[SKIP] Qdrant - no credentials set")
 
-# --- Redis Cloud ---
-redis_url = os.getenv("REDIS_URL")
+def ping_redis(url: str) -> str:
+    import redis
 
-if redis_url:
-    try:
-        import redis
-        r = redis.from_url(redis_url, socket_timeout=10)
-        r.ping()
-        print(f"[OK] Redis alive - {r.dbsize()} key(s)")
-    except Exception as e:
-        print(f"[ERROR] Redis ping failed: {e}")
-        failures += 1
-else:
-    print("[SKIP] Redis - no URL set")
+    client = redis.from_url(url, socket_timeout=30)
+    client.ping()
+    return f"{client.dbsize()} key(s)"
 
-if failures:
-    sys.exit(1)
+
+def run(env, qdrant=ping_qdrant, redis_ping=ping_redis) -> int:
+    services = []
+    if env.get("QDRANT_URL") and env.get("QDRANT_API_KEY"):
+        services.append(("Qdrant", lambda: qdrant(env["QDRANT_URL"], env["QDRANT_API_KEY"])))
+    else:
+        print("[SKIP] Qdrant - no credentials set")
+    if env.get("REDIS_URL"):
+        services.append(("Redis", lambda: redis_ping(env["REDIS_URL"])))
+    else:
+        print("[SKIP] Redis - no URL set")
+    if not services:
+        print("[ERROR] nothing is configured, so nothing was kept alive")
+        return 1
+    failures = 0
+    for name, ping in services:
+        try:
+            print(f"[OK] {name} alive - {ping()}")
+        except Exception as e:
+            # The message can carry the host, which is a secret in CI logs, so only the error type is printed.
+            print(f"[ERROR] {name} ping failed: {type(e).__name__}")
+            failures += 1
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    from dotenv import load_dotenv
+
+    load_dotenv()
+    sys.exit(run(os.environ))

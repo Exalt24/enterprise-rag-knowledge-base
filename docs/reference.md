@@ -247,7 +247,7 @@ enterprise-rag-knowledge-base/
 │   ├── requirements-hatchet.txt       # the Hatchet SDK, pinned
 │   ├── Dockerfile.worker              # the Hatchet ingestion worker image
 │   ├── requirements-render.txt        # deployed image, no torch
-│   ├── keep_alive.py                  # pings Qdrant and Redis so the free tiers are not reclaimed; run it by hand, no workflow does
+│   ├── keep_alive.py                  # pings Qdrant and Redis so the free tiers are not reclaimed (keep-alive.yml, every 3 days)
 │   └── Dockerfile
 ├── frontend/                          # Next.js app
 ├── skills/querying-knowledge-base/    # the Agent Skill and its written scenarios
