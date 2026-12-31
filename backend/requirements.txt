@@ -23,7 +23,7 @@ durationpy==0.12
 et_xmlfile==2.0.0
 fastapi==0.168.4
 filelock==4.7.0
-flatbuffers==25.12.19
+flatbuffers==26.12.11
 frozenlist==1.8.0
 fsspec==2026.9.0
 google-ai-generativelanguage==0.12.1
