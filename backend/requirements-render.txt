@@ -62,4 +62,4 @@ redis==8.2.1
 requests==2.34.2
 
 # Vertex AI provider: signs the service account assertion (RS256) in app/services/vertex.py
-cryptography==50.0.2
+cryptography==51.0.1
