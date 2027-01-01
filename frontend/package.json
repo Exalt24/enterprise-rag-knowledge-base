@@ -16,13 +16,13 @@
     "sanitize-html": "^2.19.0"
   },
   "devDependencies": {
-    "@playwright/test": "1.66.0",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/sanitize-html": "^2.16.2",
-    "baseline-browser-mapping": "^2.11.44",
+    "baseline-browser-mapping": "^2.11.46",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
